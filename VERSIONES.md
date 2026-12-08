@@ -2,6 +2,46 @@
 
 **Regla: máximo 2 respaldos.** El anterior y el nuevo. Nada más.
 
+## v12 · hoja de aprobación · sin segunda hoja · 2026-12-08
+
+| | SHA | Enlace de descarga |
+|---|---|---|
+| **Nuevo (en producción)** | `1aafe1c1` | https://raw.githubusercontent.com/beautomation-ec/savant-keypad-studio/1aafe1c1faa0e33500ab678071868d0c7b066052/index.html |
+| **Anterior (v11)** | `8813ecd5` | https://raw.githubusercontent.com/beautomation-ec/savant-keypad-studio/8813ecd51806aa0fc79d7aeedec6de020b2193ff/index.html |
+
+### Qué pasaba
+
+La hoja tenía **alto fijo de 296 mm** y el pie iba **anclado al fondo**. Si el
+navegador no le daba a la hoja una página completa de 296 mm (márgenes propios
+del diálogo, escala por encima del 100 %, cabeceras y pies activados), el
+sobrante caía en una segunda hoja... que solo llevaba el pie. De ahí las dos
+hojas con información en una.
+
+### Qué se cambió
+
+| | Antes | Ahora |
+|---|---|---|
+| alto de la hoja | `296 mm` fijo | el de su contenido |
+| pie de página | `position:absolute` al fondo | en flujo, 4 mm tras la firma |
+| firma | se omitía si no cabía | siempre va; se ajusta el hueco |
+| desborde | `overflow:hidden` (cortaba) | flujo normal |
+
+Como la hoja mide lo que mide su contenido, la holgura sobrante **nunca** puede
+colarse en otra página. También se recortó el dibujo de la tarjeta a 38 mm para
+que 6 keypads entren con firma en una sola hoja.
+
+### Verificación (PDF generado desde producción, HTTP 200)
+
+| Keypads | Hojas | Contenido |
+|---|---|---|
+| 1 · 2 · 3 · 4 · 6 | 1 | tarjetas + firma + pie |
+| 7 · 8 · 12 | 2 | 6 + resto, firma en la última |
+| 13 | 3 | 6 + 6 + 1 |
+
+Probado además con **A4 y Letter, márgenes de 0 y 10 mm, cabeceras y pies
+activados, escala 1.1 y A4 horizontal**: en todos los casos el número de hojas
+coincide con el contador y no hay ninguna hoja vacía.
+
 ## v11 · hoja de aprobación · 2026-12-08
 
 | | SHA | Enlace de descarga |
